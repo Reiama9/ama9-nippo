@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日報フォーム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F5F2;
+  --surface: #FFFFFF;
+  --surface2: #F2EFE9;
+  --border: #E2DDD6;
+  --border2: #CCC8C0;
+  --text: #1A1714;
+  --text2: #6B6560;
+  --text3: #9E9890;
+  --accent: #C4713A;
+  --accent-bg: #FBF0E8;
+  --accent-border: #E8B48A;
+  --success: #3A7C5A;
+  --success-bg: #EBF5EE;
+  --radius: 10px;
+  --radius-lg: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text2);
+  text-transform: uppercase;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.header-date {
+  font-size: 12px;
+  color: var(--text3);
+  font-family: 'DM Mono', monospace;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+}
+
+.card-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.card-icon svg {
+  width: 12px;
+  height: 12px;
+  fill: white;
+}
+
+.card-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text2);
+  text-transform: uppercase;
+}
+
+.card-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.row { display: grid; gap: 12px; }
+.col-2 { grid-template-columns: 1fr 1fr; }
+.col-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text2);
+  letter-spacing: 0.04em;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="time"],
+input[type="number"],
+textarea {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+  -webkit-appearance: none;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus,
+input[type="time"]:focus,
+input[type="number"]:focus,
+textarea:focus {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+
+input[readonly] {
+  color: var(--text3);
+  cursor: default;
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+  line-height: 1.7;
+}
+
+.time-sep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--text3);
+  padding-top: 22px;
+}
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 2px 0;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.metric-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  text-align: center;
+}
+
+.metric-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text3);
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.metric-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+}
+
+.metric-value.good {
+  color: var(--success);
+}
+
+.metric-value.warn {
+  color: var(--accent);
+}
+
+/* guest row */
+.guest-row {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.guest-label {
+  padding-top: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 20px;
+  letter-spacing: 0.03em;
+}
+
+.badge-new {
+  background: #FDE8D4;
+  color: #8B4513;
+}
+
+.badge-repeat {
+  background: #D4E8F0;
+  color: #1A5A6B;
+}
+
+/* menu items */
+.menu-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 8px;
+}
+
+.mitem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  padding: 6px 8px 6px 12px;
+  transition: border-color 0.12s, background 0.12s;
+}
+
+.mitem.on {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+
+.mitem-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text2);
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mitem.on .mitem-name { color: var(--accent); }
+
+.mitem-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.mbtn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text2);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.1s, border-color 0.1s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mbtn:hover { background: var(--surface2); border-color: var(--border2); }
+.mbtn:active { transform: scale(0.93); }
+.mbtn.plus { border-color: var(--accent-border); color: var(--accent); }
+.mbtn.plus:hover { background: var(--accent); color: white; }
+
+.mitem-num {
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'DM Mono', monospace;
+  color: var(--accent);
+  min-width: 18px;
+  text-align: center;
+}
+
+/* generate button */
+.gen-wrap {
+  position: sticky;
+  bottom: 0;
+  background: linear-gradient(to top, var(--bg) 70%, transparent);
+  padding: 20px 0 12px;
+}
+
+.gen-btn {
+  width: 100%;
+  padding: 14px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: transform 0.12s, opacity 0.12s;
+}
+
+.gen-btn:hover { opacity: 0.9; }
+.gen-btn:active { transform: scale(0.98); }
+.gen-btn.done { background: var(--success); }
+
+/* preview */
+#preview-card {
+  display: none;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.preview-text {
+  font-size: 13px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  color: var(--text);
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.copy-again {
+  margin-top: 10px;
+  width: 100%;
+  padding: 9px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  background: transparent;
+  color: var(--text2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.copy-again:hover { background: var(--surface2); }
+
+@media (max-width: 480px) {
+  .col-3 { grid-template-columns: 1fr 1fr; }
+  .metrics { grid-template-columns: repeat(3, 1fr); }
+  .metric-value { font-size: 16px; }
+  .guest-row { grid-template-columns: 1fr; gap: 4px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">日報<span> FORM</span></div>
+    <div class="header-date" id="hdate"></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- 基本情報 -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">
+        <svg viewBox="0 0 16 16"><path d="M2 2h12a1 1 0 011 1v10a1 1 0 01-1 1H2a1 1 0 01-1-1V3a1 1 0 011-1zm0 3v8h12V5H2zm1-3v2h2V2H3zm8 0v2h2V2h-2z"/></svg>
+      </div>
+      <div class="card-title">基本情報</div>
+    </div>
+    <div class="card-body">
+      <div class="row col-2">
+        <div class="field">
+          <label>日付</label>
+          <input type="date" id="date">
+        </div>
+        <div class="field">
+          <label>イベント名</label>
+          <input type="text" id="event" placeholder="通常営業など">
+        </div>
+      </div>
+      <div class="row" style="grid-template-columns: 1fr 24px 1fr">
+        <div class="field">
+          <label>開店</label>
+          <input type="time" id="open" value="18:00">
+        </div>
+        <div class="time-sep">〜</div>
+        <div class="field">
+          <label>閉店</label>
+          <input type="time" id="close" value="23:00">
+        </div>
+      </div>
+      <div class="row col-2">
+        <div class="field">
+          <label>管理者</label>
+          <input type="text" id="manager" placeholder="">
+        </div>
+        <div class="field">
+          <label>キャスト（読点区切り）</label>
+          <input type="text" id="cast" placeholder="ありさ、たお、りんご">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 目標 -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">
+        <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" stroke="white" stroke-width="1.5" fill="none"/><circle cx="8" cy="8" r="2.5" fill="white"/></svg>
+      </div>
+      <div class="card-title">目標</div>
+    </div>
+    <div class="card-body">
+      <div class="row col-3">
+        <div class="field">
+          <label>売上目標（円）</label>
+          <input type="number" id="t-sales" placeholder="80000" oninput="calc()">
+        </div>
+        <div class="field">
+          <label>目標人数</label>
+          <input type="number" id="t-pax" placeholder="9" oninput="calc()">
+        </div>
+        <div class="field">
+          <label>客単価（自動）</label>
+          <input type="text" id="t-unit" readonly placeholder="—">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 売上 -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">
+        <svg viewBox="0 0 16 16"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm.75 10.5h-1.5v-1.5h1.5v1.5zm0-3h-1.5V4.5h1.5V8.5z" fill="white"/></svg>
+      </div>
+      <div class="card-title">売上実績</div>
+    </div>
+    <div class="card-body">
+      <div class="row col-2">
+        <div class="field">
+          <label>店舗売上（円）</label>
+          <input type="number" id="s-sales" placeholder="33480" oninput="calc()">
+        </div>
+        <div class="field">
+          <label>店舗来客数</label>
+          <input type="number" id="s-pax" placeholder="6" oninput="calc()">
+        </div>
+      </div>
+      <div class="row col-2">
+        <div class="field">
+          <label>BASE売上（円）</label>
+          <input type="number" id="b-sales" placeholder="7240" oninput="calc()">
+        </div>
+        <div class="field">
+          <label>BASE注文数</label>
+          <input type="number" id="b-pax" placeholder="5" oninput="calc()">
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="metrics">
+        <div class="metric-card">
+          <div class="metric-label">合計売上</div>
+          <div class="metric-value" id="m-total">¥—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">合計人数</div>
+          <div class="metric-value" id="m-pax">—人</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">達成率</div>
+          <div class="metric-value" id="m-rate">—%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 来客情報 -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">
+        <svg viewBox="0 0 16 16"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zm-5 5a5 5 0 0110 0H3z" fill="white"/></svg>
+      </div>
+      <div class="card-title">来客情報</div>
+    </div>
+    <div class="card-body">
+      <div class="guest-row">
+        <div class="guest-label"><span class="badge badge-new">NEW</span></div>
+        <div class="field">
+          <label>名前（読点区切り）</label>
+          <input type="text" id="g-new" placeholder="TAM、ひろ">
+        </div>
+      </div>
+      <div class="guest-row">
+        <div class="guest-label"><span class="badge badge-repeat">REPEAT</span></div>
+        <div class="field">
+          <label>名前（読点区切り）</label>
+          <input type="text" id="g-rep" placeholder="コマ、なっぱ、Barry">
+        </div>
+      </div>
+      <div class="guest-row">
+        <div class="guest-label" style="font-size:11px;">ビラ周り</div>
+        <div class="field">
+          <label>内容</label>
+          <input type="text" id="g-flyer" placeholder="">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- スペシャルメニュー -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">
+        <svg viewBox="0 0 16 16"><path d="M3 2h10a1 1 0 011 1v1H2V3a1 1 0 011-1zM2 6h12v8a1 1 0 01-1 1H3a1 1 0 01-1-1V6zm3 2v1h6V8H5zm0 3v1h4v-1H5z" fill="white"/></svg>
+      </div>
+      <div class="card-title">スペシャルメニュー</div>
+    </div>
+    <div class="card-body">
+      <div class="menu-wrap" id="menu-wrap"></div>
+      <div class="field">
+        <label>その他・数量メモ</label>
+        <input type="text" id="m-other" placeholder="ドリンクコンボ2、オムライスコンボ1 など">
+      </div>
+    </div>
+  </div>
+
+  <!-- レポート本文 -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">
+        <svg viewBox="0 0 16 16"><path d="M2 2h12v12H2V2zm2 2v8h8V4H4zm1 1h6v1H5V5zm0 2h6v1H5V7zm0 2h4v1H5V9z" fill="white"/></svg>
+      </div>
+      <div class="card-title">レポート本文</div>
+    </div>
+    <div class="card-body">
+      <div class="field">
+        <label>良かった点（接客・オーダー等）</label>
+        <textarea id="r-good" placeholder="・"></textarea>
+      </div>
+      <div class="field">
+        <label>お客さん情報（来店・滞在・意見等）</label>
+        <textarea id="r-guest" placeholder="・" style="min-height:120px"></textarea>
+      </div>
+      <div class="field">
+        <label>気付き・改善点</label>
+        <textarea id="r-improve" placeholder="・"></textarea>
+      </div>
+      <div class="field">
+        <label>その他報告</label>
+        <textarea id="r-other" placeholder="・"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- generate -->
+  <div class="gen-wrap">
+    <button class="gen-btn" id="gen-btn" onclick="generate()">報告文を生成してコピー</button>
+  </div>
+
+  <!-- preview -->
+  <div class="card" id="preview-card">
+    <div class="card-header">
+      <div class="card-icon" style="background:var(--success)">
+        <svg viewBox="0 0 16 16"><path d="M6.5 12L2 7.5l1.4-1.4 3.1 3.1 6.1-6.1L14 4.5z" fill="white"/></svg>
+      </div>
+      <div class="card-title">生成された報告文</div>
+    </div>
+    <div class="card-body">
+      <div class="preview-text" id="preview-text"></div>
+      <button class="copy-again" onclick="copyText()">もう一度コピー</button>
+    </div>
+  </div>
+
+</main>
+
+<script>
+const MENU = ['キャスドリ','チェキ','オリカク','リクカラ','リクステ','ボトル','ドリンクコンボ','オムライスコンボ','コース','VIP'];
+const counts = {};
+
+function initMenu() {
+  const w = document.getElementById('menu-wrap');
+  MENU.forEach(item => {
+    counts[item] = 0;
+    const el = document.createElement('div');
+    el.className = 'mitem';
+    el.id = 'mitem-' + item;
+    el.innerHTML = `
+      <div class="mitem-name">${item}</div>
+      <div class="mitem-ctrl">
+        <button class="mbtn minus" onclick="menuChange('${item}',-1)">－</button>
+        <div class="mitem-num" id="cnt-${item}">0</div>
+        <button class="mbtn plus" onclick="menuChange('${item}',1)">＋</button>
+      </div>`;
+    w.appendChild(el);
+  });
+}
+
+function menuChange(item, delta) {
+  counts[item] = Math.max(0, counts[item] + delta);
+  document.getElementById('cnt-'+item).textContent = counts[item];
+  document.getElementById('mitem-'+item).classList.toggle('on', counts[item] > 0);
+}
+
+function calc() {
+  const ts = +v('t-sales'), tp = +v('t-pax');
+  const ss = +v('s-sales')||0, sp = +v('s-pax')||0;
+  const bs = +v('b-sales')||0, bp = +v('b-pax')||0;
+  const total = ss + bs, totalp = sp + bp;
+
+  set('t-unit', (ts && tp) ? '¥' + Math.round(ts/tp).toLocaleString() : '—');
+  const mv = document.getElementById('m-total');
+  mv.textContent = total ? '¥' + total.toLocaleString() : '¥—';
+  document.getElementById('m-pax').textContent = totalp ? totalp + '人' : '—人';
+  const rate = (total && ts) ? Math.round(total/ts*100) : null;
+  const mr = document.getElementById('m-rate');
+  mr.textContent = rate ? rate + '%' : '—%';
+  mr.className = 'metric-value' + (rate >= 100 ? ' good' : rate >= 70 ? '' : rate ? ' warn' : '');
+}
+
+function v(id) { return document.getElementById(id).value; }
+function set(id, val) { document.getElementById(id).value = val; }
+
+function formatDate(str) {
+  if (!str) return '';
+  const d = new Date(str + 'T00:00:00');
+  const wd = ['日','月','火','水','木','金','土'][d.getDay()];
+  return `${d.getMonth()+1}月${d.getDate()}日（${wd}）`;
+}
+
+function listG(str) {
+  if (!str.trim()) return '';
+  const names = str.split(/[,、，\s]+/).filter(Boolean);
+  return `${names.length}名（　${names.join('、')}　）`;
+}
+
+function menuStr() {
+  const tagged = MENU.filter(i => counts[i] > 0).map(i => counts[i] > 1 ? `${i}×${counts[i]}` : i);
+  const other = v('m-other').trim();
+  return [...tagged, other].filter(Boolean).join('、') || '—';
+}
+
+let lastText = '';
+
+function generate() {
+  const date = formatDate(v('date'));
+  const ts = +v('t-sales')||0, tp = +v('t-pax')||0;
+  const tu = (ts && tp) ? Math.round(ts/tp) : 0;
+  const ss = +v('s-sales')||0, sp = +v('s-pax')||0;
+  const bs = +v('b-sales')||0, bp = +v('b-pax')||0;
+  const tot = ss + bs, totp = sp + bp;
+
+  lastText =
+`【報告】${date}
+イベント名 ：${v('event')}
+営業時間 ：${v('open')}~${v('close')}
+目標 ：¥${ts.toLocaleString()}  ${tp}人  ＠ ${tu ? '¥'+tu.toLocaleString()+'円' : '—'}
+店舗売上 ：¥${ss.toLocaleString()}　${sp}人　BASE売上：¥${bs.toLocaleString()}　${bp}人
+合計 ：¥${tot.toLocaleString()}　${totp}人
+管理者 ：${v('manager')}
+キャスト ：${v('cast')}
+＜来客情報※敬称略＞
+新規：　${listG(v('g-new'))}
+2回目以上：　${listG(v('g-rep'))}
+ビラ・挨拶周り：${v('g-flyer')}
+＜スペシャルメニュー＞
+${menuStr()}
+（良かった点：接客・オーダー等）
+${v('r-good') || '・'}
+（お客さん情報：来店・滞在・意見等）
+${v('r-guest') || '・'}
+（気付き・改善点）
+${v('r-improve') || '・'}
+（その他報告）
+${v('r-other') || '・'}`;
+
+  document.getElementById('preview-text').textContent = lastText;
+  document.getElementById('preview-card').style.display = 'block';
+  document.getElementById('preview-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  copyText(true);
+}
+
+function copyText(silent) {
+  navigator.clipboard.writeText(lastText).then(() => {
+    const btn = document.getElementById('gen-btn');
+    btn.textContent = 'コピーしました！';
+    btn.classList.add('done');
+    setTimeout(() => {
+      btn.textContent = '報告文を生成してコピー';
+      btn.classList.remove('done');
+    }, 2200);
+  }).catch(() => {});
+}
+
+// header date
+function updateHeaderDate() {
+  const d = new Date();
+  const wd = ['日','月','火','水','木','金','土'][d.getDay()];
+  document.getElementById('hdate').textContent =
+    `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')} ${wd}`;
+}
+
+// init
+const today = new Date();
+document.getElementById('date').value = today.toISOString().slice(0,10);
+updateHeaderDate();
+initMenu();
+</script>
+</body>
+</html>
